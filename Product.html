@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Page</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    .ratingcolor { color: rgb(255, 164, 28); }
+    .card img { height: 180px; object-fit: cover; }
+  </style>
+</head>
+<body>
+   <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MyShop</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        
+          <li class="nav-item"><a class="nav-link" href="women.html"><i class="fas fa-female"></i> Women</a></li>
+          <li class="nav-item"><a class="nav-link" href="kids.html"><i class="fas fa-child"></i> Kids</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+          <span id="authArea" class="d-flex"></span>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container my-5" id="productContainer"></div>
+
+  
+
+  <script>
+    const products = {
+      1: { id: 1, name: "Hussel's MenT-shirt", price: 500, rating: 4.5, description: "Pure cotton 100% comfortable wear", image: "https://cdn.pixabay.com/photo/2023/05/06/01/33/t-shirt-7973394_1280.jpg" },
+      2: { id: 2, name: "Printed Shirt", price: 1200, rating: 4.2, description: "Modern printed shirt, breathable material", image: "https://www.yourprint.in/new-admin-ajax.php?action=resize_outer_image&cfcache=all&url=med-s3/yP-mplace/Shirts/Mens_Shirts/YPB09T9BRGCQ_2.jpg&resizeTo=600" },
+      3: { id: 3, name: "Men's Formal Pant", price: 2500, rating: 4.8, description: "Slim Fit, Easy to Wear. Perfect for casual and semi-formal occasions", image: "https://imagescdn.peterengland.com/img/app/product/6/672251-18910714.jpg?auto=format&w=390" },
+      4: { id: 4, name: "trending Cargo Pant for Men", price: 2000, rating: 4.1, description: "Slim Fit, Easy to Wear. Perfect for casual and semi-formal occasions", image: "https://images.meesho.com/images/products/458021314/u4fac_512.webp" },
+      5: { id: 5, name: "Formal Shoes", price: 1500, rating: 4.6, description: "Classic formal shoes for office or events", image: "https://assets.myntassets.com/w_412,q_60,dpr_2,fl_progressive/assets/images/22204562/2024/2/21/7938b119-8a50-4bdc-ae67-7ed5b6f2f9161708511691212LibertyMenTexturedLeatherFormalBrogues1.jpg"  },
+      6: { id: 6, name: "Canvas shoes for men", price: 1700, rating: 3.9, description: "Durable, Long lasting, comfortable while walking with a stunning look.", image: "https://images.jdmagicbox.com/quickquotes/images_main/canvas-casual-sneakers-for-men-black-casuals-for-mens-2220138941-wbt08viq.jpg"  },
+      7: { id: 7, name: "Premium Casual party wear watch for men", price:2200, rating: 4.7, description: "UV-protected fashionable sunglasses", image: "https://rukminim2.flixcart.com/image/750/900/xif0q/watch/a/8/e/stylish-trendy-premium-casual-party-wear-v2a-men-original-imagtjkw3xxmkwfz.jpeg?q=90&crop=false" },
+      8: { id: 8, name: "Casio Tough solar G-shock watch for Men", price: 48000, rating: 4.3, description: "Slim fit stretchable denim jeans", image: "https://www.kamalwatch.com/cdn/shop/products/G1105.webp?v=1685423108" },
+      9: { id: 9, name: "Maroon Yolk design kurta for Women", price: 900, rating: 4.5, description: " Adorned with statement yoke and sequinned detailing, this charming style is ideal for elevated daytime festivities", image: "https://assets.myntassets.com/h_1440,q_100,w_1080/v1/assets/images/18137424/2025/4/7/8f68847f-0e67-476a-a8c0-3ff4dc3f19081744007252948-Libas-Women-Maroon-Yoke-Design-Embellished-Kurta-32017440072-1.jpg" },
+      10: { id: 10, name: "Women Zari Woven Banarasi Silk Saree with Blouse Piece", price: 1200, rating: 4.5, description: " A traditional Banarasi silk saree crafted with rich zari woven patterns. This luxurious navy saree comes with a matching blouse piece and is perfect for weddings, parties, and cultural functions.", image: "https://assets.ajio.com/medias/sys_master/root/20231213/nWgC/6579dc62ddf7791519cb237d/-473Wx593H-466884221-navy-MODEL.jpg" },
+      11: { id: 11, name: "Women Light blue Jeans", price: 850, rating: 4.5, description: "Classic light blue jeans for women with a slim fit and soft stretch denim. A versatile bottom wear that complements both casual and semi-casual outfits effortlessly.", image: "https://i.etsystatic.com/19780540/r/il/a3ac8c/2062242325/il_570xN.2062242325_92hr.jpg" },
+      12: { id: 12, name: "Stylish Kimona Top for women", price: 850, rating: 4.5, description: "A trendy kimona-style top featuring a flowy design with wide sleeves and modern cuts. Ideal for casual outings or layering, this top blends comfort with fashion.", image: "https://untung.in/cdn/shop/products/2-4703.jpg?v=1685009561" },
+      13: { id: 13, name: "Women's Long skirt with floral design", price: 599, rating: 4.5, description: "Graceful long skirt adorned with vibrant floral prints. Its breezy fabric and flared silhouette make it perfect for summer wear or ethnic fusion styling.", image: "https://m.media-amazon.com/images/I/81UWRraYxRL._UY350_.jpg" },
+      14: { id: 14, name: "Night dress for women", price: 800, rating: 4.3, description: "Soft, breathable cotton night dress with a relaxed fit, ensuring comfort for a good night’s sleep. Simple yet elegant, suited for everyday loungewear..", image: "https://www.uzarus.com/cdn/shop/products/1_4f52dd83-09ef-41d4-8456-7d906ca3206d.jpg?v=1650459325" },
+      15: { id: 15, name: "Formal dresses for women", price: 1200, rating: 4.6, description: "Elegant formal dresses tailored for office and business occasions. Featuring clean lines, structured fabric, and a polished look to make a confident impression.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9fbPyfLn8YPMcMTfIG-MyoakHhAPHVxlAmA&s" },
+      16: { id: 16, name: "Denim Jacket for women", price: 1150, rating: 4.4, description: "A stylish navy blue denim jacket with a button-down front and pocket details. Perfect as a layering piece for casual outings or cool weather wear.", image: "https://m.media-amazon.com/images/I/81HRDsfEKUL._UY1100_.jpg" },
+      17: { id: 17, name: "Kids T-shirt for Boys Minecraft Designed", price: 599, rating: 4.4, description: " Comfortable regular-fit t-shirt for boys featuring a vibrant Minecraft print. Ideal for casual and playtime wear.", image: "https://assets.myntassets.com/w_412,q_60,dpr_2,fl_progressive/assets/images/27651332/2024/2/17/fce8bd77-9210-44c6-8974-a2c1c89a106f1708112060983KidsvilleMinecraftPrintedRegularFitTshirtForBoys1.jpg" },
+      18: { id: 18, name: "Denim weave blue jeans for Boys", price: 699, rating: 4.4, description: "Stylish blue denim jeans with a durable weave, offering a modern fit and great comfort for active boys..", image: "https://cdn19.nnnow.com/web-images/large/styles/6KOE9GAQB6D/1724227125959/3.jpg" },
+      19: { id: 19, name: "Kids Shoes for Boys", price: 899, rating: 4.4, description: " Trendy and comfortable shoes designed for boys. Perfect for school, play, and casual outings.", image: "https://www.walkaroo.in/cdn/shop/files/01_59c54261-3951-4453-beb6-77b629600635.jpg?v=1740585372" },
+      20: { id: 20, name: "Kids Shirt Cotton", price: 799, rating: 4.4, description: " Soft cotton shirt with a modern cut for kids. Breathable and suitable for semi-formal and casual wear.", image: "https://thehouseofrare.com/cdn/shop/files/OXOTBLUE00021-vmake.webp?v=1743512164" },
+      21: { id: 21, name: "Black Skirt Cotton For Girls", price: 599, rating: 4.4, description: " Elegant black skirt made from soft cotton, offering comfort and style for every occasion..", image: "https://assets.ajio.com/medias/sys_master/root/20240725/UDHK/66a180031d763220fa234734/-473Wx593H-700225628-black-MODEL.jpg" },
+      22: { id: 22, name: "Soft cotton summer T-shirt For Girls", price: 449, rating: 4.4, description: "Lightweight and breathable t-shirt perfect for summer days. Designed for girls who love comfort with a pop of style.", image: "https://qikink.com/wp-content/uploads/2023/06/Qikink-dropshipping-girls-t-shirt.webp" },
+      23: { id: 23, name: "Casual Shoes for Girls", price: 899, rating: 4.4, description: "Colorful, unicorn-themed casual shoes for girls. Combines fun aesthetics with comfort for everyday use.", image: "https://images-cdn.ubuy.ae/6350991d7ad90834cb030c35-girl-athletic-shoes-kids-unicorn.jpg" },
+      24: { id: 24, name: "Cute Silver Bangles for Girls", price: 399, rating: 4.4, description: " Adorable silver bangles with a smooth finish, ideal for festive and daily wear for young girls..", image:" https://karizmajewels.com/cdn/shop/files/saaaaruuu1132.jpg?v=1686379447" },
+
+    };
+
+    
+    
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        if (rating >= i) stars += '<i class="fas fa-star ratingcolor"></i>';
+        else if (rating >= i - 0.5) stars += '<i class="fas fa-star-half-alt ratingcolor"></i>';
+        else stars += '<i class="far fa-star ratingcolor"></i>';
+      }
+      return stars;
+    }
+
+    function updateRecentlyViewed(product) {
+      let viewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
+      viewed = viewed.filter(p => p.id !== product.id);
+      viewed.unshift(product);
+      if (viewed.length > 5) viewed.pop();
+      localStorage.setItem("recentlyViewed", JSON.stringify(viewed));
+    }
+
+    function showRecentlyViewed() {
+      const recent = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
+      const container = document.getElementById("recentProducts");
+      container.innerHTML = recent.map(prod => `
+        <div class="col-md-3 mb-3">
+          <div class="card">
+            <img src="${prod.image}" class="card-img-top" alt="${prod.name}">
+            <div class="card-body text-center">
+              <h6>${prod.name}</h6>
+              <p>₹${prod.price}</p>
+              <a href="product.html?id=${prod.id}" class="btn btn-sm btn-outline-primary">View</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (!id || !products[id]) {
+      document.getElementById("productContainer").innerHTML = "<h2 class='text-danger'>Product Not Found</h2>";
+    } else {
+      const p = products[id];
+      document.title = p.name;
+      updateRecentlyViewed(p);
+      document.getElementById("productContainer").innerHTML = `
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb bg-white px-0">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">${p.name}</li>
+          </ol>
+        </nav>
+
+        <div class="row align-items-center">
+          <div class="col-lg-5 text-center">
+            <img src="${p.image}" class="img-fluid" alt="${p.name}" />
+          </div>
+          <div class="col-lg-7">
+            <h1><strong>${p.name}</strong></h1>
+            <p>${p.description}</p>
+            <p><strong>Price:</strong> ₹${p.price}</p>
+            <div class="mb-3">${renderStars(p.rating)}</div>
+            <div class="d-flex align-items-center mb-3">
+              <button class="btn btn-outline-secondary btn-sm mr-2" onclick="changeQty(-1)">−</button>
+              <input type="text" id="qtyInput" value="1" readonly style="width: 50px; text-align: center;">
+              <button class="btn btn-outline-secondary btn-sm ml-2" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn btn-outline-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+            <a href="checkout.html?product=${p.id}" class="btn btn-success ml-2">Buy Now</a>
+          </div>
+        </div>
+      `;
+    }
+
+    let quantity = 1;
+    function changeQty(amount) {
+      quantity += amount;
+      if (quantity < 1) quantity = 1;
+      document.getElementById("qtyInput").value = quantity;
+    }
+
+    function addToCart(productId) {
+      const product = products[productId];
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(p => p.id === productId);
+      if (existing) existing.quantity += quantity;
+      else cart.push({ ...product, quantity });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`✅ Added ${quantity} item(s) to cart!`);
+      quantity = 1;
+      document.getElementById("qtyInput").value = 1;
+    }
+
+    
+
+    
+  </script>
+</body>
+</html>

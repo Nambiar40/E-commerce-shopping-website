@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmation</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"/>
+</head>
+<body>
+  <div class="container mt-5 text-center">
+    <div class="card shadow">
+      <div class="card-body">
+        <h2 class="text-success">✅ Thank you for your order!</h2>
+        <p><strong>Customer Name:</strong> <span id="custName"></span></p>
+        <p><strong>Shipping Address:</strong> <span id="custAddress"></span></p>
+        <p><strong>Product:</strong> <span id="prodName"></span></p>
+        <p><strong>Amount Paid:</strong> ₹<span id="totalAmt"></span></p>
+        <p><strong>Payment Method:</strong> <span id="paymentMode"></span></p>
+        <p><strong>Expected Delivery:</strong> <span id="deliveryDate"></span></p>
+        <a href="index.html" class="btn btn-outline-primary mt-3">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const order = JSON.parse(localStorage.getItem("orderData"));
+
+    if (order) {
+      document.getElementById("custName").textContent = order.name;
+      document.getElementById("custAddress").textContent = order.address;
+      document.getElementById("prodName").textContent = order.product;
+      document.getElementById("totalAmt").textContent = order.total.toFixed(2);
+      document.getElementById("paymentMode").textContent = order.payment;
+
+      const delivery = new Date();
+      delivery.setDate(delivery.getDate() + 5);
+      document.getElementById("deliveryDate").textContent = delivery.toDateString();
+    } else {
+      document.body.innerHTML = `
+        <div class="text-center mt-5">
+          <h3 class="text-danger">No order data found.</h3>
+          <a href="index.html" class="btn btn-primary mt-3">Go to Home</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyShop - Home</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+  <style>
+    .ratingcolor { color: rgb(255, 164, 28); }
+    .card img { height: 250px; object-fit: cover; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MyShop</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+  ...
+        <span id="authArea"></span>
+         </ul>
+         <ul class="navbar-nav ml-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i> Home
+    </a>
+  </li>
+
+ 
+  <li class="nav-item">
+    <a class="nav-link" href="women.html">
+      <i class="fas fa-female"></i> Women
+    </a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="kids.html">
+      <i class="fas fa-child"></i> Kids
+    </a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="cart.html">
+      <i class="fas fa-shopping-cart"></i> Cart
+    </a>
+  </li>
+
+
+
+  <li class="nav-item">
+    <a class="nav-link" href="#" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </li>
+</ul>
+<!-- Search Form -->
+          <li class="nav-item">
+            <form class="form-inline my-2 my-lg-0" onsubmit="handleSearch(event)">
+              <input class="form-control mr-sm-2" type="search" id="searchInput" placeholder="Search products..." aria-label="Search">
+              <button class="btn btn-outline-light my-2 my-sm-0" type="submit">
+                <i class="fas fa-search"></i>
+              </button>
+            </form>
+          </li>
+
+  <a class="nav-link" href="welcome.html">
+    <i class="fas fa-user-circle"></i> Welcome! Yedunandan Nambiar
+  </a>
+</li>
+          <!-- Dynamic user greeting -->
+          <span id="authArea"></span>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="jumbotron jumbotron-fluid text-center bg-light">
+    <div class="container">
+      <h1 class="display-4">Welcome to MyShop!</h1>
+      <p class="lead">Explore trending fashion for Men, Women, and Kids.</p>
+      <a href="product1.html" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+  </div>
+  <div id="mainCarousel" class="carousel slide mb-5" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-target="#mainCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#mainCarousel" data-slide-to="1"></li>
+    <li data-target="#mainCarousel" data-slide-to="2"></li>
+  </ol>
+
+  <h2 class="text-center my-4">Welcome to My Shop</h2>
+
+<div id="mainCarousel" class="carousel slide carousel-fade mb-5" data-ride="carousel" data-interval="3000">
+  <ol class="carousel-indicators">
+    <li data-target="#mainCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#mainCarousel" data-slide-to="1"></li>
+    <li data-target="#mainCarousel" data-slide-to="2"></li>
+  </ol>
+
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img class="d-block w-100" src="https://t4.ftcdn.net/jpg/06/19/29/93/360_F_619299363_gak2qUEY0hRSJNQVJUfrKL9DoqpK0GVd.jpg">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+        <h5>Independence Day Sale 🇮🇳</h5>
+        <p>Celebrate freedom with up to 60% OFF!</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img class="d-block w-100" src="https://t3.ftcdn.net/jpg/04/65/46/52/360_F_465465254_1pN9MGrA831idD6zIBL7q8rnZZpUCQTy.jpg" alt="Sale Coming Soon">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+        <h5>Big Sale Coming Soon 🛍️</h5>
+        <p>Get ready for the biggest deals of the year!</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img class="d-block w-100" src="https://img.freepik.com/free-vector/stylish-ganesh-chaturthi-festival-sale-banner_1017-20303.jpg?semt=ais_hybrid&w=740" alt="Ganesh Chaturthi Offers">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+        <h5>Ganesh Chaturthi Special 🕉️</h5>
+        <p>Bring home joy with festive offers on every product!</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="carousel-control-prev" href="#mainCarousel" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+
+  <a class="carousel-control-next" href="#mainCarousel" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+
+
+  <!-- Featured Products -->
+  <div class="container mb-5">
+    <h2 class="text-center mb-4">Featured Products Of Men's</h2>
+    <div class="row">
+
+      <!-- Product 1 -->
+      <div class="col-md-3 mb-4">
+        <div class="card">
+          <img src="https://cdn.pixabay.com/photo/2023/05/06/01/33/t-shirt-7973394_1280.jpg" class="card-img-top" alt="T-shirt">
+          <div class="card-body text-center">
+            <h5 class="card-title">Men's T-shirt</h5>
+            <p class="card-text">₹500</p>
+            <a href="product.html?id=1" class="btn btn-outline-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-md-3 mb-4">
+        <div class="card">
+          <img src="https://www.yourprint.in/new-admin-ajax.php?action=resize_outer_image&cfcache=all&url=med-s3/yP-mplace/Shirts/Mens_Shirts/YPB09T9BRGCQ_2.jpg&resizeTo=600" class="card-img-top" alt="Men's Formal shirt">
+          <div class="card-body text-center">
+            <h5 class="card-title">Men's formal shirt</h5>
+            <p class="card-text">₹1200</p>
+            <a href="product.html?id=2" class="btn btn-outline-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+       <!-- Product 3 -->
+        <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://imagescdn.peterengland.com/img/app/product/6/672251-18910714.jpg?auto=format&w=390" class="card-img-top" alt="Men's Formal Pant">
+    <div class="card-body text-center">
+      <h5 class="card-title">Men's Formal Pant</h5>
+      <p class="card-text">₹2500</p>
+      <a href="product.html?id=3" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+     <!-- Product 4 -->
+      <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://images.meesho.com/images/products/458021314/u4fac_512.webp" class="card-img-top" alt="Trending Cargo Pant for Men">
+    <div class="card-body text-center">
+      <h5 class="card-title">Trending Cargo Pant </h5>
+      <p class="card-text">₹2000</p>
+      <a href="product.html?id=4" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+      <!--Product5 -->
+      <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://assets.myntassets.com/w_412,q_60,dpr_2,fl_progressive/assets/images/22204562/2024/2/21/7938b119-8a50-4bdc-ae67-7ed5b6f2f9161708511691212LibertyMenTexturedLeatherFormalBrogues1.jpg" class="card-img-top" alt="Formal Shoes Brown colour for Men">
+    <div class="card-body text-center">
+      <h5 class="card-title">Formal Shoes Brown colour for Men</h5>
+      <p class="card-text">₹1200</p>
+      <a href="product.html?id=5" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+     <!--Product 6-->
+     <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://images.jdmagicbox.com/quickquotes/images_main/canvas-casual-sneakers-for-men-black-casuals-for-mens-2220138941-wbt08viq.jpg" class="card-img-top" alt="Boots">
+    <div class="card-body text-center">
+      <h5 class="card-title">Canvas Shoes for Men</h5>
+      <p class="card-text">₹1700</p>
+      <a href="product.html?id=6" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+      <!--Product 7-->
+      <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://rukminim2.flixcart.com/image/750/900/xif0q/watch/a/8/e/stylish-trendy-premium-casual-party-wear-v2a-men-original-imagtjkw3xxmkwfz.jpeg?q=90&crop=false" class="card-img-top" alt="Premium casual party wear watch for men">
+    <div class="card-body text-center">
+      <h5 class="card-title">Premium casual party wear watch for men</h5>
+      <p class="card-text">₹2200</p>
+      <a href="product.html?id=7" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+      <!--Product 8-->
+      <div class="col-md-3 mb-4">
+  <div class="card">
+    <img src="https://www.kamalwatch.com/cdn/shop/products/G1105.webp?v=1685423108" class="card-img-top" alt="Canvas Shoes">
+    <div class="card-body text-center">
+      <h5 class="card-title">Casio tough solar G-shock watch for Men</h5>
+      <p class="card-text">₹48000</p>
+      <a href="product.html?id=8" class="btn btn-outline-primary btn-sm">View</a>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+   <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5>Contact Us</h5>
+            <p>Email: Myshop25@gmail.com</p>
+            <p>Phone: 8862357349</p>
+          </div>
+          <div class="col-md-4">
+            <h5>Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Products</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Follow Us</h5>
+            <ul class="list-inline">
+              <li class="list-inline-item">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col text-center">
+            <p>&copy; 2025 Your E-Commerce Store</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
+  <!-- JavaScript for dynamic user display -->
+  <script>
+    const username = localStorage.getItem("username");
+    const authArea = document.getElementById("authArea");
+
+    if (username) {
+      authArea.innerHTML = `
+        <li class="nav-item">
+          <a class="nav-link" href="#">Welcome, ${username}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="logout()">Logout</a>
+        </li>`;
+    } else {
+      authArea.innerHTML = ``;
+    }
+
+    
+      function logout() {
+  localStorage.removeItem("username");
+  localStorage.removeItem("cart");
+  localStorage.removeItem("recentlyViewed");
+  window.location.href = "login.html"; // or any login/landing page you want
+}
+
+    
+
+    
+  </script>
+
+  <!-- Bootstrap JS dependencies -->
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Minimal Register Form</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="//fonts.googleapis.com/css?family=Nunito:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="reg.css" type="text/css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="w3l-loginblock signinform">
+    <div class="logo">
+      <a class="brand-logo" href="index.html">Minimal Register Form</a>
+    </div>
+
+    <div class="row map-content-9">
+      <div class="info-grids">
+        <form id="registerForm">
+          <div class="form-grid">
+            <div class="input-field">
+              <label>Username</label>
+              <input type="text" name="name" required />
+            </div>
+            <div class="input-field">
+              <label>Email</label>
+              <input type="email" name="email" required />
+            </div>
+            <div class="input-field">
+              <label>Password</label>
+              <input type="password" name="password" required />
+            </div>
+          </div>
+
+          <label class="check-remaind">
+            <input type="checkbox" />
+            <span class="checkmark"></span>
+            <p class="remember">Remember Me</p>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-style">Register Now</button>
+        </form>
+
+        <p class="text-center mt-3">Already have an account?
+          <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.querySelector('input[name="name"]').value;
+      const email = document.querySelector('input[name="email"]').value;
+      const password = document.querySelector('input[name="password"]').value;
+
+      const user = { name, email, password };
+      localStorage.setItem("user", JSON.stringify(user));
+
+      alert("Registration successful!");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+</head>
+<script>
+  // Calculate cart total from localStorage
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let total = 0;
+  cart.forEach(item => {
+    total += item.price * item.quantity;
+  });
+
+  document.getElementById("amountDisplay").innerText = total;
+
+  var options = {
+    "key": "rzp_test_YourTestKeyHere", // Replace with your Razorpay test key
+    "amount": total * 100, // Convert ₹ to paise
+    "currency": "INR",
+    "name": "MyShop",
+    "description": "Order Payment",
+    "handler": function (response) {
+      alert("✅ Payment successful!\nPayment ID: " + response.razorpay_payment_id);
+      window.location.href = "confirmation.html";
+    },
+    "prefill": {
+      "name": "",
+      "email": "",
+      "contact": ""
+    },
+    "theme": { "color": "#3399cc" }
+  };
+
+  document.getElementById('rzp-button1').onclick = function (e) {
+    e.preventDefault();
+
+    options.prefill.name = document.getElementById("name").value || "Guest";
+    options.prefill.email = document.getElementById("email").value || "guest@example.com";
+    options.prefill.contact = document.getElementById("phone").value || "9999999999";
+    options.amount = total * 100;
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+  };
+</script>
+
+<body>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Checkout</h2>
+
+    <!-- Product Summary -->
+    <div class="card mb-4">
+      <div class="card-header bg-warning text-dark">Product Summary</div>
+      <div class="card-body">
+        <h5 id="productName">Loading...</h5>
+        <p id="productDesc">Description will appear here.</p>
+        <p><strong>Price:</strong> ₹<span id="productPrice">0.00</span></p>
+      </div>
+    </div>
+
+    <!-- Delivery Estimate -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">Delivery Estimate</div>
+      <div class="card-body">
+        <p><strong>Expected Delivery:</strong> 4–6 business days</p>
+        <p><strong>Shipping Charges:</strong> ₹40.00</p>
+        <p><strong>Total Amount:</strong> ₹<span id="totalAmount">0.00</span></p>
+      </div>
+    </div>
+
+    <!-- Shipping Address & Payment -->
+    <form id="checkoutForm">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Shipping Address</div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" id="fullName" required>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" class="form-control" id="mobile" required>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <textarea class="form-control" id="address" rows="2" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label>City</label>
+              <input type="text" class="form-control" id="city" required>
+            </div>
+            <div class="form-group col-md-4">
+              <label>State</label>
+              <input type="text" class="form-control" id="state" required>
+            </div>
+            <div class="form-group col-md-2">
+              <label>Pincode</label>
+              <input type="text" class="form-control" id="pincode" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Mode -->
+      <div class="card mb-4">
+        <div class="card-header bg-info text-white">Payment Mode</div>
+        <div class="card-body">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMode" id="cod" value="Cash on Delivery" checked>
+            <label class="form-check-label" for="cod">Cash on Delivery</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMode" id="upi" value="UPI / QR Code">
+            <label class="form-check-label" for="upi">UPI / QR Code</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMode" id="card" value="Credit/Debit Card">
+            <label class="form-check-label" for="card">Credit/Debit Card</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg">Confirm Order</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const products = {
+      1: { name: "Hussel's MenT-shirt", description: "Pure cotton 100%", price: 500 },
+      2: { name: "Printed Shirt", description: "Modern printed shirt", price: 650 },
+      3: { name: "Men's Formal Pant", description: "Slim Fit, Easy to Wear. Perfect for casual and semi-formal occasions", price: 2500 },
+      4: { name: "Trending Cargo Pant", description: "Lightweight running shoes", price: 999 },
+      5: { name: "Formal Shoes Brown", description: "Office and formal wear", price: 1200 },
+      6: { name: "Canvas shoes for Men", description: "Durable, Long lasting, comfortable while walking with a stunning look.", price: 850 },
+      7: { name: "Premium Casual party watch for Men", description: "Durable travel backpack", price: 2200 },
+      8: { name: "Smart Watch", description: "Fitness and alert smartwatch", price: 2200 }
+      9: { name: "Maroon Yolk design Kurta for women", description: "Durable travel backpack", price: 2200}
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("product");
+    const product = products[productId];
+
+    if (product) {
+      document.getElementById("productName").textContent = product.name;
+      document.getElementById("productDesc").textContent = product.description;
+      document.getElementById("productPrice").textContent = product.price.toFixed(2);
+      document.getElementById("totalAmount").textContent = (product.price + 40).toFixed(2);
+    } else {
+      document.getElementById("productName").textContent = "Product not found";
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const customer = {
+        name: document.getElementById("fullName").value,
+        address:
+          document.getElementById("address").value + ", " +
+          document.getElementById("city").value + ", " +
+          document.getElementById("state").value + " - " +
+          document.getElementById("pincode").value,
+        product: product.name,
+        price: product.price,
+        total: product.price + 40,
+        payment: document.querySelector('input[name="paymentMode"]:checked').value
+      };
+
+      localStorage.setItem("orderData", JSON.stringify(customer));
+      window.location.href = "confirmation.html";
+    });
+  </script>
+</body>
+</html>
